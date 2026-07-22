@@ -68,21 +68,9 @@ Rscript tests/run_tests.R
 
 The full workflow writes replication-level results, summaries, CSV and Markdown tables, dissertation-ready LaTeX table fragments, PDF and PNG figures, the exact configuration snapshot, and `sessionInfo()`.
 
-To copy the generated figures and LaTeX tables into a dissertation checkout with the expected `chapters/anomaly_orp/` structure:
+## Fixed-seed
 
-```bash
-Rscript scripts/sync_to_dissertation.R /path/to/dissertation
-```
-
-or:
-
-```bash
-make sync DISSERTATION_ROOT=/path/to/dissertation
-```
-
-## Fixed-seed policy
-
-Seeds are fixed arbitrary integers in `R/config.R`. They do **not** encode dates, timestamps, execution times, run identifiers, or output filenames. Runtime metadata may identify an artifact, but it never determines the random state.
+Seeds are fixed arbitrary integers in `R/config.R`. 
 
 ## Interpretation boundaries
 
