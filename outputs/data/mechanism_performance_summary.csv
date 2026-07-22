@@ -1,0 +1,4 @@
+"mechanism","mechanism_label","n_anomaly","true_sensitivity","mean_sensitivity","empirical_q025","empirical_q975","mean_ci_width","coverage","adequate_rate","not_adequate_rate","inconclusive_rate"
+"internal_mean_shift","Large mean shift",200,0.974463426088994,0.97513,0.955,0.995,0.0455517989986886,0.972,1,0,0
+"correlation_shift","Correlation-regime shift",200,0.0809134936704615,0.0807,0.045,0.12,0.0758921706526149,0.956,0,1,0
+"gradual_drift","Gradual-drift mixture",200,0.182694525657264,0.18255,0.13,0.235,0.106326146538807,0.961,0,1,0

@@ -1,0 +1,4 @@
+mechanism,mechanism_label,n_replications,n_anomaly,true_sensitivity,mean_sensitivity,mc_sd_sensitivity,empirical_q025,empirical_q975,mean_ci_width,coverage,true_false_positive_rate,mean_false_positive_rate,adequate_rate,not_adequate_rate,inconclusive_rate
+internal_mean_shift,Large synthetic mean shift,1000,200,0.9744634260889932,0.97377,0.0116435678669672,0.95,0.995,0.0464241632454121,0.948,0.05,0.049793,1.0,0.0,0.0
+correlation_shift,Correlation-regime shift,1000,200,0.0809868,0.08144,0.0189310534515326,0.045,0.12,0.0761757644651775,0.954,0.05,0.049793,0.0,1.0,0.0
+gradual_drift,Gradual-drift mixture,1000,200,0.1826945256572639,0.181635,0.026815496375153,0.134875,0.235,0.1061164536999418,0.963,0.05,0.049793,0.0,1.0,0.0

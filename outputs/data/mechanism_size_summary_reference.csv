@@ -1,0 +1,13 @@
+n_anomaly,quantity,quantity_label,truth,mean_estimate,mc_sd,mean_ci_width,coverage,adequate_rate,not_adequate_rate,inconclusive_rate,transported_rate,not_transported_rate
+25,internal_mean_shift,Large synthetic mean shift,0.9744634260889932,0.97392,0.0319382788148274,0.1661816386685425,0.978,0.866,0.0,0.134,,
+25,correlation_shift,Correlation-regime shift,0.0809868,0.08292,0.0524807376837238,0.2225964004084212,0.951,0.0,1.0,0.0,,
+25,degradation_gap,Internal minus correlation-shift sensitivity,0.8934766260889933,0.8910000000000001,0.0602613593559872,0.2867356411112132,0.951,,,0.0,0.0,1.0
+100,internal_mean_shift,Large synthetic mean shift,0.9744634260889932,0.97508,0.0157810849640524,0.0675194092773604,0.96,1.0,0.0,0.0,,
+100,correlation_shift,Correlation-regime shift,0.0809868,0.08147,0.0275299291135483,0.1081110530394919,0.954,0.0,1.0,0.0,,
+100,degradation_gap,Internal minus correlation-shift sensitivity,0.8934766260889933,0.89361,0.0319168699371756,0.1293853326110053,0.955,,,0.0,0.0,1.0
+200,internal_mean_shift,Large synthetic mean shift,0.9744634260889932,0.97462,0.0114361875809373,0.0458006245815523,0.965,1.0,0.0,0.0,,
+200,correlation_shift,Correlation-regime shift,0.0809868,0.08018,0.0194292330032632,0.0756170006581944,0.944,0.0,1.0,0.0,,
+200,degradation_gap,Internal minus correlation-shift sensitivity,0.8934766260889933,0.8944399999999999,0.0219890863821105,0.089200081011233,0.954,,,0.0,0.0,1.0
+1000,internal_mean_shift,Large synthetic mean shift,0.9744634260889932,0.974485,0.0050164668781862,0.0197482785812111,0.958,1.0,0.0,0.0,,
+1000,correlation_shift,Correlation-regime shift,0.0809868,0.080993,0.0087604621280327,0.0338491122734225,0.935,0.0,1.0,0.0,,
+1000,degradation_gap,Internal minus correlation-shift sensitivity,0.8934766260889933,0.893492,0.010150614314955,0.0392603714953454,0.948,,,0.0,0.0,1.0

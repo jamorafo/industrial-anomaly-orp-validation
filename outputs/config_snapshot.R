@@ -1,0 +1,32 @@
+list(tests = list(population_seed = 991L, sampling_seed = 992L), 
+    mechanism = list(seed = 7319L, figure_seed = 18427L, n_replications = 1000L, 
+        n_normal_orp = 1000L, n_anomaly_orp = 200L, size_grid = c(25L, 
+        100L, 200L, 1000L), internal_mean = c(3, 3), correlation = 0.95, 
+        drift_max = 1.5, false_alarm_quantile = 0.95, tac_threshold = 0.8, 
+        etc_margin = 0.1, confidence_level = 0.95), two_phase = list(
+        population_seed = 6143L, sampling_seed = 28711L, n_replications = 600L, 
+        n_units_source = 12000L, n_units_target = 12000L, n_machines_source = 120L, 
+        n_machines_target = 120L, verification_budget_source = 800L, 
+        verification_budget_target = 800L, confidence_level = 0.95, 
+        tac_threshold = 0.55, etc_margin = 0.1, alert_threshold_quantile = 0.95, 
+        score_band_width = 0.75, machine_anomaly_sd = 0.35, machine_score_sd = 0.15, 
+        source = list(regime_labels = c("routine", "high_load", 
+        "degraded"), regime_probabilities = c(0.8, 0.15, 0.05
+        ), anomaly_probabilities = c(0.008, 0.02, 0.05), normal_score_means = c(0, 
+        0.25, 0.5), anomaly_score_means = c(2.7, 2.4, 2), normal_score_sd = 1, 
+            anomaly_score_sd = 1.2), target = list(regime_labels = c("routine", 
+        "high_load", "degraded"), regime_probabilities = c(0.7, 
+        0.2, 0.1), anomaly_probabilities = c(0.01, 0.03, 0.08
+        ), normal_score_means = c(0, 0.3, 0.6), anomaly_score_means = c(2.4, 
+        2, 1.5), normal_score_sd = 1, anomaly_score_sd = 1.2), 
+        allocation = list(alert_shares = c(0.4, 0.6), score_shares = c(0.18, 
+        0.27, 0.27, 0.28), band_priority = c(0.8, 1.4, 1.6, 1.2
+        ), regime_priority = c(1, 1.3, 1.8), minimum_per_nonempty_stratum = 4L), 
+        operator_review = list(intercept = -4, alert_log_odds = 3, 
+            symptom_log_odds = 2.2, degraded_log_odds = 0.8), 
+        engineering = list(population_seed = 9187L, sampling_seed = 35261L, 
+            n_replications = 300L, resource_budget = 900, regime_cost = c(1, 
+            1.35, 1.8), band_cost = c(0.9, 1, 1.1, 1.25), planning_sensitivity = 0.6, 
+            planning_anomaly_probability = structure(c(0.001, 
+            0.002, 0.005, 0.008, 0.015, 0.03, 0.05, 0.08, 0.12, 
+            0.25, 0.3, 0.35), dim = 3:4), minimum_per_nonempty_stratum = 2L)))

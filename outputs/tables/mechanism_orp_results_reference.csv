@@ -1,0 +1,4 @@
+mechanism,mechanism_label,n_anomaly,true_sensitivity,mean_sensitivity,empirical_q025,empirical_q975,coverage,adequate_rate,not_adequate_rate,mean_gap,etc_not_transported_rate
+internal_mean_shift,Large synthetic mean shift,200,0.9744634260889932,0.97377,0.95,0.995,0.948,1.0,0.0,,
+correlation_shift,Correlation-regime shift,200,0.0809868,0.08144,0.045,0.12,0.954,0.0,1.0,0.89233,1.0
+gradual_drift,Gradual-drift mixture,200,0.1826945256572639,0.181635,0.134875,0.235,0.963,0.0,1.0,0.792135,1.0

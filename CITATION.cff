@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Industrial Anomaly ORP Validation"
+message: "Please cite this repository and the associated dissertation chapter."
+type: software
+authors:
+  - family-names: Morales-Forero
+    given-names: Andres
+version: 1.0.0
+date-released: 2026-07-22
+license: MIT
+repository-code: "https://github.com/jamorafo/industrial-anomaly-orp-validation"
+abstract: >-
+  Reproducible R simulations for purpose-specific objective reference points,
+  Predictive Representativity, target adequacy, external transportability, and
+  two-phase verification in industrial anomaly detection.

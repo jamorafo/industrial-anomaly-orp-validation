@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+*.Rproj
+*.log
+*.aux
+*.out
+.DS_Store
+Thumbs.db

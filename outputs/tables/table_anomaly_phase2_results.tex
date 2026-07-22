@@ -1,0 +1,20 @@
+\begin{table}[h!]
+\centering
+\small
+\caption{Target-sensitivity estimation under alternative phase-2 verification designs.}
+\label{tab:anom-phase2-results}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Verification design & Verified anomalies & Naive bias & Weighted bias & Weighted RMSE & Coverage \\
+\midrule
+Simple random verification & 18.1 & 0.003 & 0.003 & 0.113 & 0.925 \\
+Alert-enriched verification & 81.2 & 0.369 & 0.020 & 0.144 & 0.918 \\
+Score-stratified verification & 110.0 & 0.346 & 0.038 & 0.133 & 0.742 \\
+Score-by-regime verification & 67.3 & 0.189 & 0.008 & 0.080 & 0.923 \\
+Operator-selected review & 92.1 & 0.250 & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
