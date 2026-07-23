@@ -1,0 +1,11 @@
+| detector | detector_label | detector_family | mechanism | mechanism_label | n_anomaly | threshold | calibration_fpr | mean_false_positive_rate | mean_sensitivity | empirical_q025 | empirical_q975 | mean_ci_width | adequate_rate | not_adequate_rate | inconclusive_rate | mean_gap | not_transported_rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| radial_chisq | Radial chi-square score | Parametric distance | internal_mean_shift | Large mean shift | 200.000 | 5.991 | 0.050 | 0.050 | 0.975 | 0.950 | 0.995 | 0.046 | 1.000 | 0.000 | 0.000 |  |  |
+| radial_chisq | Radial chi-square score | Parametric distance | correlation_shift | Correlation-regime shift | 200.000 | 5.991 | 0.050 | 0.050 | 0.082 | 0.050 | 0.120 | 0.076 | 0.000 | 1.000 | 0.000 | 0.893 | 1.000 |
+| radial_chisq | Radial chi-square score | Parametric distance | gradual_drift | Gradual-drift mixture | 200.000 | 5.991 | 0.050 | 0.050 | 0.182 | 0.130 | 0.235 | 0.106 | 0.000 | 1.000 | 0.000 | 0.792 | 1.000 |
+| one_class_svm | One-class SVM | Kernel boundary | internal_mean_shift | Large mean shift | 200.000 | 0.043 | 0.050 | 0.051 | 0.968 | 0.940 | 0.990 | 0.051 | 1.000 | 0.000 | 0.000 |  |  |
+| one_class_svm | One-class SVM | Kernel boundary | correlation_shift | Correlation-regime shift | 200.000 | 0.043 | 0.050 | 0.051 | 0.086 | 0.050 | 0.123 | 0.078 | 0.000 | 1.000 | 0.000 | 0.881 | 1.000 |
+| one_class_svm | One-class SVM | Kernel boundary | gradual_drift | Gradual-drift mixture | 200.000 | 0.043 | 0.050 | 0.051 | 0.162 | 0.112 | 0.210 | 0.101 | 0.000 | 1.000 | 0.000 | 0.806 | 1.000 |
+| isolation_forest | Isolation Forest | Isolation based | internal_mean_shift | Large mean shift | 200.000 | 0.599 | 0.050 | 0.050 | 0.970 | 0.945 | 0.990 | 0.049 | 1.000 | 0.000 | 0.000 |  |  |
+| isolation_forest | Isolation Forest | Isolation based | correlation_shift | Correlation-regime shift | 200.000 | 0.599 | 0.050 | 0.050 | 0.076 | 0.045 | 0.115 | 0.074 | 0.000 | 1.000 | 0.000 | 0.894 | 1.000 |
+| isolation_forest | Isolation Forest | Isolation based | gradual_drift | Gradual-drift mixture | 200.000 | 0.599 | 0.050 | 0.050 | 0.173 | 0.120 | 0.225 | 0.104 | 0.000 | 1.000 | 0.000 | 0.797 | 1.000 |

@@ -14,7 +14,7 @@ jobs:
         with:
           r-version: '4.4.2'
       - name: Install dependency
-        run: Rscript -e 'install.packages("ggplot2", repos="https://cloud.r-project.org")'
+        run: Rscript -e 'install.packages(c("ggplot2", "e1071", "isotree"), repos="https://cloud.r-project.org")'
       - name: Run complete workflow
         run: Rscript run_all.R
       - name: Verify clean outputs

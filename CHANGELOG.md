@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Added a detector-family robustness appendix for Demonstration I.
+- Added locked one-class SVM and Isolation Forest comparators.
+- Added a publication figure, dissertation-ready LaTeX table, and release checks.
+
 ## 1.0.0 - 2026-07-22
 
 - Consolidated the failure-mechanism and two-phase verification analyses in one R repository.

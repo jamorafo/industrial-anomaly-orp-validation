@@ -1,7 +1,7 @@
 Package: industrialAnomalyORPValidation
 Type: Project
 Title: Purpose-Specific ORPs for Industrial Anomaly Validation
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: person("Andres", "Morales-Forero", role = c("aut", "cre"))
 Description: R simulations and reporting workflow for mechanism-specific
     objective reference points and two-phase anomaly verification under
@@ -9,4 +9,7 @@ Description: R simulations and reporting workflow for mechanism-specific
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.2.0)
-Imports: ggplot2 (>= 3.4.0)
+Imports:
+    ggplot2 (>= 3.4.0),
+    e1071,
+    isotree

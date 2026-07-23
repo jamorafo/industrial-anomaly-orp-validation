@@ -4,6 +4,7 @@
 if (!exists("simulation_config")) source("R/config.R")
 if (!exists("wilson_interval")) source("R/utils.R")
 if (!exists("mechanism_truth")) source("R/mechanism_shift.R")
+if (!exists("run_detector_robustness")) source("R/detector_robustness.R")
 if (!exists("generate_population")) source("R/two_phase_verification.R")
 
 cfg <- simulation_config()
@@ -15,6 +16,10 @@ stopifnot(truth$sensitivity[["internal_mean_shift"]] > 0.95)
 stopifnot(truth$sensitivity[["correlation_shift"]] < 0.12)
 stopifnot(truth$sensitivity[["gradual_drift"]] > 0.15,
           truth$sensitivity[["gradual_drift"]] < 0.22)
+stopifnot(cfg$detector_robustness$n_replications > 0L)
+stopifnot(cfg$detector_robustness$ocsvm_nu > 0,
+          cfg$detector_robustness$ocsvm_nu < 1)
+stopifnot(cfg$detector_robustness$iforest_ntrees >= 100L)
 
 set.seed(cfg$tests$population_seed)
 frame <- generate_population("target", cfg$two_phase)
@@ -48,21 +53,42 @@ if (isTRUE(get0("check_release_outputs", ifnotfound = FALSE))) {
   required <- c(
     "outputs/data/mechanism_performance_summary.csv",
     "outputs/data/mechanism_gap_summary.csv",
+    "outputs/data/detector_robustness_performance_summary.csv",
+    "outputs/data/detector_robustness_gap_summary.csv",
     "outputs/data/two_phase_estimator_summary.csv",
     "outputs/data/engineering_allocation_summary.csv",
     "outputs/figures/fig_anom_score_distributions.pdf",
     "outputs/figures/fig_anom_sensitivity_tac.pdf",
     "outputs/figures/fig_anom_etc_gap.pdf",
+    "outputs/figures/fig_anom_detector_robustness.pdf",
     "outputs/figures/fig_phase2_sensitivity_bias.pdf",
     "outputs/figures/fig_phase2_cost_efficiency.pdf",
     "outputs/tables/mechanism_orp_results.csv",
+    "outputs/tables/detector_robustness_results.csv",
     "outputs/tables/two_phase_verification_results.csv",
     "outputs/tables/engineering_allocation_results.csv",
     "outputs/tables/table_anomaly_mechanism_results.tex",
+    "outputs/tables/table_anomaly_detector_robustness.tex",
     "outputs/tables/table_anomaly_phase2_results.tex",
     "outputs/tables/table_anomaly_engineering_allocation.tex"
   )
   stopifnot(all(file.exists(required)))
+
+  robustness_performance <- read.csv(
+    "outputs/data/detector_robustness_performance_summary.csv",
+    stringsAsFactors = FALSE
+  )
+  robustness_gaps <- read.csv(
+    "outputs/data/detector_robustness_gap_summary.csv",
+    stringsAsFactors = FALSE
+  )
+  stopifnot(length(unique(robustness_performance$detector)) == 3L)
+  stopifnot(nrow(robustness_performance) == 9L)
+  stopifnot(nrow(robustness_gaps) == 6L)
+  stopifnot(all(robustness_performance$mean_sensitivity >= 0),
+            all(robustness_performance$mean_sensitivity <= 1))
+  stopifnot(all(robustness_performance$calibration_fpr >= 0.040),
+            all(robustness_performance$calibration_fpr <= 0.060))
 }
 
 message("Numerical and repository checks passed.")
