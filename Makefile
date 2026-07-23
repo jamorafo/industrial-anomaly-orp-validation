@@ -4,7 +4,7 @@ all:
 	Rscript run_all.R
 
 setup:
-	Rscript -e 'if (!requireNamespace("ggplot2", quietly=TRUE)) install.packages("ggplot2", repos="https://cloud.r-project.org")'
+	Rscript -e 'pkgs <- c("ggplot2", "e1071", "isotree"); missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly=TRUE)]; if (length(missing)) install.packages(missing, repos="https://cloud.r-project.org")'
 
 test:
 	Rscript tests/run_tests.R
@@ -15,6 +15,7 @@ sync:
 
 clean:
 	rm -f outputs/data/mechanism_*replication_level.csv
+	rm -f outputs/data/detector_robustness_*replication_level.csv
 	rm -f outputs/data/two_phase_*replication_level.csv
 	rm -f outputs/data/engineering_allocation_replication_level.csv
 	rm -f outputs/data/*_summary.csv

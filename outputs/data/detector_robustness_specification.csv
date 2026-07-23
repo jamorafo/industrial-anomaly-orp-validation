@@ -1,0 +1,4 @@
+"detector","detector_label","detector_family","threshold","calibration_fpr"
+"radial_chisq","Radial chi-square score","Parametric distance",5.99146454710798,0.0504
+"one_class_svm","One-class SVM","Kernel boundary",0.0431482712087135,0.05
+"isolation_forest","Isolation Forest","Isolation based",0.598956346579147,0.05

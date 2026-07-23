@@ -13,6 +13,7 @@ save_plot_pair <- function(plot, stem, width, height, dpi = 320) {
 
 make_release_figures <- function(config, mechanism_results, mechanism_summary,
                                  phase2_summary, engineering_summary,
+                                 detector_robustness_summary = NULL,
                                  output_dir = "outputs/figures") {
   require_ggplot2()
   ensure_dir(output_dir)
@@ -184,6 +185,74 @@ make_release_figures <- function(config, mechanism_results, mechanism_summary,
       plot.margin = ggplot2::margin(t = 10, r = 18, b = 6, l = 10)
     )
   save_plot_pair(p_cost, file.path(output_dir, "fig_phase2_cost_efficiency"), 7.2, 3.8)
+
+  if (!is.null(detector_robustness_summary)) {
+    robust <- detector_robustness_summary$performance
+    robust$mechanism_label <- factor(
+      robust$mechanism_label,
+      levels = rev(c(
+        "Large mean shift",
+        "Correlation-regime shift",
+        "Gradual-drift mixture"
+      ))
+    )
+    robust$detector_label <- factor(
+      robust$detector_label,
+      levels = c(
+        "Radial chi-square score",
+        "One-class SVM",
+        "Isolation Forest"
+      )
+    )
+    robustness_palette <- c(
+      "Radial chi-square score" = "#2C5D79",
+      "One-class SVM" = "#C8732D",
+      "Isolation Forest" = "#7666A4"
+    )
+    p_robust <- ggplot2::ggplot(
+      robust,
+      ggplot2::aes(
+        x = mean_sensitivity,
+        y = mechanism_label,
+        colour = detector_label,
+        shape = detector_label
+      )
+    ) +
+      ggplot2::geom_errorbar(
+        ggplot2::aes(xmin = empirical_q025, xmax = empirical_q975),
+        width = 0.12,
+        linewidth = 0.6,
+        orientation = "y",
+        position = ggplot2::position_dodge(width = 0.52)
+      ) +
+      ggplot2::geom_point(
+        size = 2.5,
+        position = ggplot2::position_dodge(width = 0.52)
+      ) +
+      ggplot2::geom_vline(
+        xintercept = config$detector_robustness$tac_threshold,
+        linetype = "dashed"
+      ) +
+      ggplot2::scale_colour_manual(values = robustness_palette) +
+      ggplot2::scale_shape_manual(values = c(16, 17, 15)) +
+      ggplot2::scale_x_continuous(
+        limits = c(0, 1),
+        labels = function(x) sprintf("%.1f", x)
+      ) +
+      ggplot2::labs(
+        x = "Observation-level anomaly sensitivity",
+        y = NULL,
+        colour = NULL,
+        shape = NULL
+      ) +
+      theme_pub
+    save_plot_pair(
+      p_robust,
+      file.path(output_dir, "fig_anom_detector_robustness"),
+      8.2,
+      4.4
+    )
+  }
 
   invisible(TRUE)
 }

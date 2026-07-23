@@ -3,6 +3,7 @@
 source("R/config.R")
 source("R/utils.R")
 source("R/mechanism_shift.R")
+source("R/detector_robustness.R")
 source("R/two_phase_verification.R")
 source("R/make_tables.R")
 source("R/make_figures.R")
@@ -28,6 +29,42 @@ write.csv(mechanism_summary$gaps,
 write.csv(size_results,
           "outputs/data/mechanism_size_replication_level.csv", row.names = FALSE)
 
+
+message("Running detector-family robustness appendix...")
+detector_robustness_results <- run_detector_robustness(
+  config$detector_robustness,
+  config$mechanism
+)
+detector_robustness_summary <- summarize_detector_robustness(
+  detector_robustness_results
+)
+
+write.csv(
+  detector_robustness_results$detector_specification,
+  "outputs/data/detector_robustness_specification.csv",
+  row.names = FALSE
+)
+write.csv(
+  detector_robustness_results$performance,
+  "outputs/data/detector_robustness_performance_replication_level.csv",
+  row.names = FALSE
+)
+write.csv(
+  detector_robustness_results$gaps,
+  "outputs/data/detector_robustness_gap_replication_level.csv",
+  row.names = FALSE
+)
+write.csv(
+  detector_robustness_summary$performance,
+  "outputs/data/detector_robustness_performance_summary.csv",
+  row.names = FALSE
+)
+write.csv(
+  detector_robustness_summary$gaps,
+  "outputs/data/detector_robustness_gap_summary.csv",
+  row.names = FALSE
+)
+
 message("Running Demonstration II: two-phase verification ORPs...")
 phase2_results <- run_two_phase_primary(config$two_phase)
 phase2_summary <- summarize_two_phase(phase2_results)
@@ -47,12 +84,27 @@ write.csv(engineering_results,
 write.csv(engineering_summary,
           "outputs/data/engineering_allocation_summary.csv", row.names = FALSE)
 
-make_release_tables(mechanism_summary, phase2_summary, engineering_summary)
-make_release_figures(config, mechanism_results, mechanism_summary,
-                     phase2_summary, engineering_summary)
+make_release_tables(
+  mechanism_summary,
+  phase2_summary,
+  engineering_summary,
+  detector_robustness_summary
+)
+make_release_figures(
+  config,
+  mechanism_results,
+  mechanism_summary,
+  phase2_summary,
+  engineering_summary,
+  detector_robustness_summary
+)
 
-dput(config, file = "outputs/config_snapshot.R")
-capture.output(sessionInfo(), file = "outputs/session_info.txt")
+config_lines <- capture.output(dput(config))
+writeLines(sub("[[:blank:]]+$", "", config_lines),
+           "outputs/config_snapshot.R", useBytes = TRUE)
+session_lines <- capture.output(sessionInfo())
+writeLines(sub("[[:blank:]]+$", "", session_lines),
+           "outputs/session_info.txt", useBytes = TRUE)
 
 check_release_outputs <- TRUE
 source("tests/run_tests.R")

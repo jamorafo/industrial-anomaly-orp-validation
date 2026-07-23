@@ -1,0 +1,7 @@
+"detector","detector_label","detector_family","target_mechanism","target_mechanism_label","mean_gap","empirical_q025","empirical_q975","mean_ci_width","transported_rate","not_transported_rate","inconclusive_rate"
+"radial_chisq","Radial chi-square score","Parametric distance","correlation_shift","Correlation-regime shift",0.89269,0.85,0.935,0.0898165530585863,0,1,0
+"radial_chisq","Radial chi-square score","Parametric distance","gradual_drift","Gradual-drift mixture",0.79232,0.735,0.85,0.116618011007359,0,1,0
+"one_class_svm","One-class SVM","Kernel boundary","correlation_shift","Correlation-regime shift",0.8814,0.84,0.925,0.0938458170003921,0,1,0
+"one_class_svm","One-class SVM","Kernel boundary","gradual_drift","Gradual-drift mixture",0.80618,0.75,0.86,0.114191675366441,0,1,0
+"isolation_forest","Isolation Forest","Isolation based","correlation_shift","Correlation-regime shift",0.89353,0.85,0.935,0.0896271612242623,0,1,0
+"isolation_forest","Isolation Forest","Isolation based","gradual_drift","Gradual-drift mixture",0.79678,0.74,0.857625,0.116083200844737,0,1,0

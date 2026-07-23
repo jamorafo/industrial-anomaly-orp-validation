@@ -17,6 +17,7 @@ industrial-anomaly-orp-validation/
 │   ├── config.R
 │   ├── utils.R
 │   ├── mechanism_shift.R
+│   ├── detector_robustness.R
 │   ├── two_phase_verification.R
 │   ├── make_figures.R
 │   └── make_tables.R
@@ -38,11 +39,13 @@ All publication figures are generated without embedded titles. Explanatory text 
 
 - R 4.2 or later
 - `ggplot2` 3.4 or later
+- `e1071`
+- `isotree`
 
-Install the only external package:
+Install the external packages:
 
 ```r
-install.packages("ggplot2")
+install.packages(c("ggplot2", "e1071", "isotree"))
 ```
 
 ## Reproduce the complete analysis
@@ -100,3 +103,20 @@ The release contains reference summary artifacts produced during an independent 
 ## License and citation
 
 The code is released under the MIT License.
+
+## Detector-family robustness appendix
+
+The repository also includes a focused robustness analysis for Demonstration I.
+The main radial chi-square score is compared with two additional locked novelty
+detectors: a radial-kernel one-class SVM and an Isolation Forest. All detectors
+are fitted only to a fixed source-normal development sample, their thresholds
+are locked using a separate source-normal calibration sample at the same 5%
+false-alarm target, and no anomaly ORP is used for tuning. The analysis is not an
+algorithm benchmark; it evaluates whether the ORP--TAC--ETC interpretation is
+specific to the detector family.
+
+The workflow generates:
+
+- `outputs/data/detector_robustness_*` numerical results;
+- `outputs/figures/fig_anom_detector_robustness.pdf` and `.png`;
+- `outputs/tables/table_anomaly_detector_robustness.tex`;

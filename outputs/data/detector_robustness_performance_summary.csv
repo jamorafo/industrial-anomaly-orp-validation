@@ -1,0 +1,10 @@
+"detector","detector_label","detector_family","mechanism","mechanism_label","n_anomaly","threshold","calibration_fpr","mean_false_positive_rate","mean_sensitivity","empirical_q025","empirical_q975","mean_ci_width","adequate_rate","not_adequate_rate","inconclusive_rate"
+"radial_chisq","Radial chi-square score","Parametric distance","internal_mean_shift","Large mean shift",200,5.99146454710798,0.0504,0.049724,0.97475,0.95,0.995,0.0457047932086772,1,0,0
+"radial_chisq","Radial chi-square score","Parametric distance","correlation_shift","Correlation-regime shift",200,5.99146454710798,0.0504,0.049724,0.08206,0.05,0.12,0.0764448148868303,0,1,0
+"radial_chisq","Radial chi-square score","Parametric distance","gradual_drift","Gradual-drift mixture",200,5.99146454710798,0.0504,0.049724,0.18243,0.13,0.235,0.106282863284819,0,1,0
+"one_class_svm","One-class SVM","Kernel boundary","internal_mean_shift","Large mean shift",200,0.0431482712087135,0.05,0.050552,0.96776,0.94,0.99,0.05074836938334,1,0,0
+"one_class_svm","One-class SVM","Kernel boundary","correlation_shift","Correlation-regime shift",200,0.0431482712087135,0.05,0.050552,0.08636,0.05,0.122625,0.078180016376299,0,1,0
+"one_class_svm","One-class SVM","Kernel boundary","gradual_drift","Gradual-drift mixture",200,0.0431482712087135,0.05,0.050552,0.16158,0.112375,0.21,0.101417465220803,0,1,0
+"isolation_forest","Isolation Forest","Isolation based","internal_mean_shift","Large mean shift",200,0.598956346579147,0.05,0.0501,0.96976,0.945,0.99,0.0493979157114486,1,0,0
+"isolation_forest","Isolation Forest","Isolation based","correlation_shift","Correlation-regime shift",200,0.598956346579147,0.05,0.0501,0.07623,0.045,0.115,0.074047428253551,0,1,0
+"isolation_forest","Isolation Forest","Isolation based","gradual_drift","Gradual-drift mixture",200,0.598956346579147,0.05,0.0501,0.17298,0.12,0.225,0.104148650676775,0,1,0

@@ -77,6 +77,7 @@ write_latex_engineering_table <- function(engineering_table, path) {
 }
 
 make_release_tables <- function(mechanism_summary, phase2_summary, engineering_summary,
+                                detector_robustness_summary = NULL,
                                 output_dir = "outputs/tables") {
   ensure_dir(output_dir)
 
@@ -133,9 +134,114 @@ make_release_tables <- function(mechanism_summary, phase2_summary, engineering_s
     engineering_table, file.path(output_dir, "table_anomaly_engineering_allocation.tex")
   )
 
+  robustness_table <- NULL
+  if (!is.null(detector_robustness_summary)) {
+    robustness_table <- detector_robustness_summary$performance
+    robustness_table$mean_gap <- NA_real_
+    robustness_table$not_transported_rate <- NA_real_
+    for (i in seq_len(nrow(robustness_table))) {
+      target <- robustness_table$mechanism[i]
+      detector <- robustness_table$detector[i]
+      match_row <- detector_robustness_summary$gaps[
+        detector_robustness_summary$gaps$detector == detector &
+          detector_robustness_summary$gaps$target_mechanism == target,
+      ]
+      if (nrow(match_row) == 1L) {
+        robustness_table$mean_gap[i] <- match_row$mean_gap
+        robustness_table$not_transported_rate[i] <- match_row$not_transported_rate
+      }
+    }
+    write.csv(
+      robustness_table,
+      file.path(output_dir, "detector_robustness_results.csv"),
+      row.names = FALSE
+    )
+    write_markdown_table(
+      robustness_table,
+      file.path(output_dir, "detector_robustness_results.md")
+    )
+    write_latex_detector_robustness_table(
+      robustness_table,
+      file.path(output_dir, "table_anomaly_detector_robustness.tex")
+    )
+
+  }
+
   invisible(list(
     mechanism = mechanism_table,
     two_phase = phase2_table,
-    engineering = engineering_table
+    engineering = engineering_table,
+    detector_robustness = robustness_table
   ))
+}
+
+write_latex_detector_robustness_table <- function(robustness_table, path) {
+  detector_order <- c("radial_chisq", "one_class_svm", "isolation_forest")
+  mechanism_order <- c("internal_mean_shift", "correlation_shift", "gradual_drift")
+  rows <- character()
+
+  for (detector in detector_order) {
+    for (mechanism in mechanism_order) {
+      x <- robustness_table[
+        robustness_table$detector == detector & robustness_table$mechanism == mechanism,
+      ]
+      if (nrow(x) != 1L) stop("Missing detector robustness summary row.")
+      range <- sprintf(
+        "$[%s,\\,%s]$",
+        format_fixed(x$empirical_q025),
+        format_fixed(x$empirical_q975)
+      )
+      adequate <- sprintf("%.1f\\%%", 100 * x$adequate_rate)
+      gap <- ifelse(is.na(x$mean_gap), "--", format_fixed(x$mean_gap))
+      not_transported <- ifelse(
+        is.na(x$not_transported_rate),
+        "--",
+        sprintf("%.1f\\%%", 100 * x$not_transported_rate)
+      )
+      detector_label <- if (
+        x$detector == "radial_chisq"
+      ) "Radial $\\chi^2$ score" else x$detector_label
+      rows <- c(rows, sprintf(
+        "%s & %s & %s & %s & %s & %s & %s \\\\",
+        detector_label,
+        x$mechanism_label,
+        format_fixed(x$mean_sensitivity),
+        range,
+        adequate,
+        gap,
+        not_transported
+      ))
+    }
+    if (detector != tail(detector_order, 1)) rows <- c(rows, "\\addlinespace")
+  }
+
+  lines <- c(
+    "\\begin{table}[h!]",
+    "\\centering",
+    "\\small",
+    "\\caption{Detector-family robustness of the mechanism-shift demonstration. TAC is summarized by the proportion of replications classified as adequate; ETC is summarized by the proportion classified as not transported.}",
+    "\\label{tab:anom-detector-robustness}",
+    "\\setlength{\\tabcolsep}{4pt}",
+    "\\resizebox{\\textwidth}{!}{%",
+    "\\begin{tabular}{llrrrrr}",
+    "\\toprule",
+    "Detector & ORP condition & Mean sens. & Empirical 95\\% range & TAC adequate & Mean $\\Delta$ & ETC not transp. \\\\",
+    "\\midrule",
+    rows,
+    "\\bottomrule",
+    "\\end{tabular}%",
+    "}",
+    "\\vspace{2pt}",
+    paste0(
+      "\\parbox{\\textwidth}{",
+      "\\footnotesize ",
+      "\\textit{Note:} The empirical 95\\% range denotes the 2.5th and 97.5th ",
+      "percentiles of the replication-specific point estimates. It describes ",
+      "Monte Carlo variability and is not a confidence interval for a single ",
+      "validation study.",
+      "}"
+    ),
+    "\\end{table}"
+  )
+  writeLines(lines, path, useBytes = TRUE)
 }

@@ -1,0 +1,127 @@
+% =====================================================================
+\section{Detector-Family Robustness of Demonstration~I}
+\label{app:anom-detector-robustness}
+% =====================================================================
+
+\subsection{Purpose and scope}
+
+The main mechanism-shift demonstration uses the locked radial score
+$s_f(x)=x_1^2+x_2^2$. This detector was selected because its decision rule and
+source-normal false-positive probability are analytically transparent, allowing
+the ORP, PR, TAC, and ETC arguments to be isolated from algorithmic complexity.
+A single detector is sufficient for the logical demonstration, but it does not
+show whether the observed pattern is specific to that detector family. This
+appendix therefore repeats the core mechanism-shift experiment using two
+additional locked novelty detectors: a radial-kernel one-class support vector
+machine and an Isolation Forest
+\cite{scholkopf2001estimating,liu2008isolation}.\
+
+The purpose is not to rank anomaly-detection algorithms or identify a universally
+superior detector. The robustness question is narrower: does the ORP framework
+continue to reveal mechanism-specific adequacy and transportability when the
+locked system is changed? Numerical equality across detectors is neither
+expected nor required because each detector defines its own performance
+parameters, $\theta_{d,k}$ and $\Delta_{d,S\to T,k}$.\
+
+\subsection{Detector fitting, locking, and calibration}
+
+The comparison includes three detector families:
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item the parametric radial $\chi^2$ score used in the main analysis;
+  \item a boundary-based one-class SVM with a radial kernel, fixed at
+  $\nu=0.05$ and $\gamma=0.50$; and
+  \item an isolation-based detector comprising 300 axis-aligned isolation trees,
+  each fitted to a subsample of 256 source-normal observations.
+\end{enumerate}
+
+A fixed source-normal development sample of 2,000 observations is used to fit
+the one-class SVM and Isolation Forest. The two variables are standardized using
+means and standard deviations estimated from this development sample. A separate
+source-normal calibration sample of 5,000 observations is then used to lock the
+one-class SVM and Isolation Forest thresholds at the empirical 95th percentile
+of their respective anomaly scores. The radial detector retains the analytical
+threshold $F^{-1}_{\chi^2_2}(0.95)$. Thus, all three systems target the same
+source-normal false-positive probability of $0.05$.\
+
+No abnormal ORP is used for fitting, threshold calibration, hyperparameter
+selection, or detector selection. The detector specifications, thresholds, and
+random-number seeds are fixed before the robustness ORPs are generated. The
+Isolation Forest is fitted and evaluated using one computational thread so that
+the locked score is exactly reproducible across runs.\
+
+\subsection{Robustness estimands and Monte Carlo design}
+
+For detector $d$ and ORP condition $k$, sensitivity is
+
+\begin{equation}
+  \theta_{d,k}
+  =
+  \Pr_k\!\left\{A_{d}(X)=1\mid Y=1\right\},
+  \label{eq:anom-detector-robustness-sensitivity}
+\end{equation}
+
+and source-to-target degradation is
+
+\begin{equation}
+  \Delta_{d,S\to T,k}
+  =
+  \theta_{d,S}-\theta_{d,T,k}.
+  \label{eq:anom-detector-robustness-gap}
+\end{equation}
+
+The ORP-generating conditions are unchanged from Demonstration~I: the conspicuous
+mean shift is the source reference condition, while correlation change and the
+gradual-drift mixture are target conditions. The experiment uses 500 Monte
+Carlo replications, with $n_0=1{,}000$ source-normal observations and
+$n_1=200$ abnormal observations per ORP condition. Within each replication, the
+same normal and abnormal samples are scored by all detectors. This paired Monte
+Carlo construction ensures that cross-detector differences are not caused by
+different simulated ORP realizations.\
+
+Wilson intervals are used for detector-specific sensitivities, and Newcombe
+hybrid-score intervals are used for independent source-to-target differences.
+The same illustrative decision constants as in the main mechanism analysis are
+retained: $\tau=0.80$ for TAC and $\varepsilon_T=0.10$ for ETC. Consequently,
+the appendix changes only the locked detector; the ORPs, estimands, interval
+procedures, and decision rules remain fixed.\
+
+The analysis is prespecified as a robustness assessment rather than a search for
+significant detector--mechanism combinations. All nine detector--ORP sensitivity
+results and all six source-to-target gaps are reported, and no detector is
+selected after observing the results. No Benjamini--Hochberg screening is
+therefore applied to select a favourable subset. Any family-wide statement is
+based on consistency across the complete prespecified set of TAC and ETC
+classifications.\
+
+\subsection{Results}
+
+\input{chapters/anomaly_orp/tables/table_anomaly_detector_robustness}
+\FloatBarrier
+
+\begin{figure}[h!]
+\centering
+\includegraphics[
+  width=0.86\textwidth
+]{chapters/anomaly_orp/figures/fig_anom_detector_robustness.pdf}
+\caption{
+Detector-family robustness of mechanism-specific sensitivity. Points are Monte
+Carlo means, and horizontal bars are the empirical 2.5th and 97.5th percentiles
+of the replication-specific estimates. The dashed vertical line is the
+illustrative TAC threshold $\tau=0.80$. All detectors are locked before the
+abnormal ORPs are generated and are evaluated on the same ORP samples within
+each replication.
+}
+\label{fig:anom-detector-robustness}
+\end{figure}
+\FloatBarrier
+
+
+The robustness criterion is qualitative rather than numerical. Agreement across
+detector families supports the conclusion that the contrast between the
+represented source mechanism and the target mechanisms is not an artifact of
+the radial score. Conversely, a detector-specific difference would not invalidate
+the framework; it would show that detector family and anomaly mechanism interact,
+which is precisely why adequacy and transportability must be defined for a
+locked system and a purpose-specific ORP rather than for ``anomaly detection''
+in the abstract.

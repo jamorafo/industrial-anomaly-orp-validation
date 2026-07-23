@@ -1,0 +1,28 @@
+\begin{table}[h!]
+\centering
+\small
+\caption{Detector-family robustness of the mechanism-shift demonstration. TAC is summarized by the proportion of replications classified as adequate; ETC is summarized by the proportion classified as not transported.}
+\label{tab:anom-detector-robustness}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Detector & ORP condition & Mean sens. & Empirical 95\% range & TAC adequate & Mean $\Delta$ & ETC not transp. \\
+\midrule
+Radial $\chi^2$ score & Large mean shift & 0.975 & $[0.950,\,0.995]$ & 100.0\% & -- & -- \\
+Radial $\chi^2$ score & Correlation-regime shift & 0.082 & $[0.050,\,0.120]$ & 0.0\% & 0.893 & 100.0\% \\
+Radial $\chi^2$ score & Gradual-drift mixture & 0.182 & $[0.130,\,0.235]$ & 0.0\% & 0.792 & 100.0\% \\
+\addlinespace
+One-class SVM & Large mean shift & 0.968 & $[0.940,\,0.990]$ & 100.0\% & -- & -- \\
+One-class SVM & Correlation-regime shift & 0.086 & $[0.050,\,0.123]$ & 0.0\% & 0.881 & 100.0\% \\
+One-class SVM & Gradual-drift mixture & 0.162 & $[0.112,\,0.210]$ & 0.0\% & 0.806 & 100.0\% \\
+\addlinespace
+Isolation Forest & Large mean shift & 0.970 & $[0.945,\,0.990]$ & 100.0\% & -- & -- \\
+Isolation Forest & Correlation-regime shift & 0.076 & $[0.045,\,0.115]$ & 0.0\% & 0.894 & 100.0\% \\
+Isolation Forest & Gradual-drift mixture & 0.173 & $[0.120,\,0.225]$ & 0.0\% & 0.797 & 100.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize \textit{Note:} The empirical 95\% range denotes the 2.5th and 97.5th percentiles of the replication-specific point estimates. It describes Monte Carlo variability and is not a confidence interval for a single validation study.}
+\end{table}

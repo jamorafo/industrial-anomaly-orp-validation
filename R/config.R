@@ -23,6 +23,25 @@ simulation_config <- function() {
       etc_margin = 0.10,
       confidence_level = 0.95
     ),
+    detector_robustness = list(
+      training_seed = 4673L,
+      calibration_seed = 12893L,
+      evaluation_seed = 24169L,
+      iforest_seed = 37633L,
+      n_training_normal = 2000L,
+      n_calibration_normal = 5000L,
+      n_replications = 500L,
+      n_normal_orp = 1000L,
+      n_anomaly_orp = 200L,
+      false_alarm_quantile = 0.95,
+      tac_threshold = 0.80,
+      etc_margin = 0.10,
+      confidence_level = 0.95,
+      ocsvm_nu = 0.05,
+      ocsvm_gamma = 0.50,
+      iforest_ntrees = 300L,
+      iforest_sample_size = 256L
+    ),
     two_phase = list(
       population_seed = 6143L,
       sampling_seed = 28711L,
