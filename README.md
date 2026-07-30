@@ -5,7 +5,8 @@ This repository contains the definitive R workflow for the dissertation chapter 
 It demonstrates two complementary validation problems:
 
 1. **Failure-mechanism shift**: a locked radial detector is highly sensitive to a large mean shift but performs poorly under correlation change and gradual drift. The analysis separates purpose-specific ORP evidence, target adequacy (TAC), and source-to-target preservation (ETC).
-2. **Costly anomaly verification**: a complete phase-1 operational frame is combined with a phase-2 probability sample of verified units. The analysis compares naive and design-weighted sensitivity estimation, TAC/ETC decisions, and cost-constrained verification allocation.
+2. **Costly anomaly verification**: a complete phase-1 operational frame is combined with a phase-2 probability sample and independently governed reference outcomes. The realised frame and verified evidence, together with their construction process, define the ORP. Naive and design-weighted estimators and their uncertainty procedures are evaluated separately as validation strategies, together with TAC/ETC decisions and cost-constrained verification allocation.
+
 
 The repository is intentionally about **validation design**, not model selection. The detector, thresholds, inferential objectives, margins, and random seeds are fixed before evaluation.
 
@@ -80,6 +81,7 @@ Seeds are fixed arbitrary integers in `R/config.R`.
 The simulations support purpose-specific conclusions only:
 
 - the mechanism-shift analysis concerns the three explicitly generated abnormal conditions;
+- throughout the two-phase analysis, the ORP is the realised reference object and its construction process; the estimator and uncertainty procedure belong to the associated validation strategy rather than to the ORP itself;
 - the two-phase analysis concerns estimation over the generated phase-1 frame under the stated verification design;
 - weighting does not repair missing phase-1 regimes, absent failure mechanisms, zero verification support, or invalid reference labels;
 - observation-level sensitivity is not automatically event recall, alarm burden, or detection lead time.
